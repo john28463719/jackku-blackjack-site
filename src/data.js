@@ -1,3 +1,5 @@
+const DEFAULT_PRACTICE_URL = 'https://phpstack-1489995-5851239.cloudwaysapps.com/';
+
 export const PRACTICE_MODULES = [
   {
     id: 'basic-strategy',
@@ -11,6 +13,7 @@ export const PRACTICE_MODULES = [
     accuracy: '99.6%',
     tier: 'Free',
     color: '#C9A24C',
+    iframeUrl: DEFAULT_PRACTICE_URL,
     metrics: [
       { label: '決策矩陣', value: '340 格' },
       { label: '出題模式', value: '加權重抽' },
@@ -29,6 +32,7 @@ export const PRACTICE_MODULES = [
     accuracy: '97.1%',
     tier: 'Pro',
     color: '#E5C075',
+    iframeUrl: DEFAULT_PRACTICE_URL,
     metrics: [
       { label: '計數系統', value: 'Hi-Lo / KO / Omega II' },
       { label: '速度區間', value: '14–60s / deck' },
@@ -47,6 +51,7 @@ export const PRACTICE_MODULES = [
     accuracy: '95.8%',
     tier: 'Pro',
     color: '#B58A36',
+    iframeUrl: DEFAULT_PRACTICE_URL,
     metrics: [
       { label: '誤差容忍', value: '±0.25' },
       { label: '剩牌粒度', value: '0.25 / 0.5 / 1 副' },
@@ -65,6 +70,7 @@ export const PRACTICE_MODULES = [
     accuracy: '93.4%',
     tier: 'Master',
     color: '#8C6E2E',
+    iframeUrl: DEFAULT_PRACTICE_URL,
     metrics: [
       { label: '索引集', value: 'I18 / Fab4 / Custom' },
       { label: '臨界值', value: '−2 至 +6' },
@@ -83,6 +89,7 @@ export const PRACTICE_MODULES = [
     accuracy: 'EV +1.2%',
     tier: 'Master',
     color: '#D44A41',
+    iframeUrl: DEFAULT_PRACTICE_URL,
     metrics: [
       { label: '桌規', value: '可自訂 12 項' },
       { label: '下注擴展', value: '1–1×16 spread' },

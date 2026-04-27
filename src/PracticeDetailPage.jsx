@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { JKRouter } from './router.js';
 import { PRACTICE_MODULES } from './data.js';
-import { PlayingCard } from './components.jsx';
+import { PracticeFrame } from './PracticeFrame.jsx';
 
 export function PracticeDetailPage({ moduleId }) {
   const m = PRACTICE_MODULES.find(x => x.id === moduleId) || PRACTICE_MODULES[0];
@@ -96,60 +96,7 @@ export function PracticeDetailPage({ moduleId }) {
 
       <section style={{ padding: '40px 0 60px' }}>
         <div className="container">
-          <div style={{
-            position: 'relative',
-            background: 'linear-gradient(180deg, #0B1F1A 0%, #0A1815 100%)',
-            border: '1px solid var(--line)',
-            borderRadius: 'var(--r-lg)',
-            overflow: 'hidden',
-            aspectRatio: '16 / 9',
-            display: 'grid',
-            placeItems: 'center',
-            boxShadow: 'var(--shadow-card)'
-          }}>
-            <div style={{
-              position: 'absolute',
-              inset: 0,
-              backgroundImage: 'radial-gradient(ellipse at center, rgba(201,162,76,0.08) 0%, transparent 50%)',
-              pointerEvents: 'none'
-            }} />
-            <div style={{
-              position: 'absolute',
-              inset: 24,
-              border: '1px solid var(--line-muted)',
-              borderRadius: 'var(--r-md)',
-              pointerEvents: 'none'
-            }} />
-
-            {!running ? (
-              <div style={{ textAlign: 'center', maxWidth: 480, padding: 40, position: 'relative', zIndex: 2 }}>
-                <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginBottom: 32 }}>
-                  <PlayingCard rank="A" suit="♠" size="md" tilt={-6} />
-                  <PlayingCard rank="K" suit="♥" size="md" tilt={6} />
-                </div>
-                <div className="mono" style={{ color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.2em', marginBottom: 16 }}>
-                  訓練模組已就緒
-                </div>
-                <h3 className="display-md" style={{ margin: 0 }}>{m.tagline}</h3>
-                <p className="body" style={{ marginTop: 16 }}>
-                  按下「開始訓練」啟動訓練軟體。實際練習介面將在此區域以 iframe 載入。
-                </p>
-                <div className="mono" style={{ color: 'var(--muted-2)', marginTop: 32, fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-                  Slot · 16:9 · iframe target = #practice-frame
-                </div>
-              </div>
-            ) : (
-              <div style={{ textAlign: 'center', position: 'relative', zIndex: 2 }}>
-                <div style={{ display: 'flex', gap: 16, justifyContent: 'center', marginBottom: 24 }}>
-                  <PlayingCard rank="7" suit="♣" size="lg" tilt={-4} />
-                  <PlayingCard rank="?" suit="♦" size="lg" tilt={4} />
-                </div>
-                <div className="mono" style={{ color: 'var(--gold)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>
-                  訓練軟體執行中…
-                </div>
-              </div>
-            )}
-          </div>
+          <PracticeFrame src={m.iframeUrl} />
         </div>
       </section>
 
