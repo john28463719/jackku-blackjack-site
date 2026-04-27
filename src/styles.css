@@ -363,3 +363,40 @@ h1, h2, h3, h4, .display { font-family: var(--display); font-weight: 500; letter
 
 /* === Tweaks panel positioning override === */
 .jk-tweaks-toggle, .jk-tweaks-panel { z-index: 100 !important; }
+
+/* === Mobile (≤ 768px) === */
+@media (max-width: 768px) {
+  .container, .container-narrow { padding: 0 20px; }
+  .nav-inner { height: 60px; padding: 0 16px; }
+  .nav-links { display: none; }
+  .nav-actions { gap: 8px; }
+  .nav-actions .btn { padding: 8px 14px; font-size: 12px; }
+  .brand-name { font-size: 18px; }
+  .brand-mark { width: 30px; height: 30px; font-size: 15px; }
+
+  .footer { padding: 40px 0 32px; margin-top: 60px; }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 32px !important;
+  }
+  .footer-grid > div:first-child { grid-column: 1 / -1; }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .body-lg { font-size: 15px; }
+  .body { font-size: 14px; }
+
+  .btn-lg { padding: 14px 24px; font-size: 13px; }
+}
+
+/* Hide tweaks panel on small screens (less useful in mobile) */
+@media (max-width: 480px) {
+  .twk-panel { width: calc(100vw - 24px); right: 12px !important; bottom: 12px !important; }
+}
+
+/* Horizontal scroll wrapper for tables */
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.scroll-x > * { min-width: 640px; }

@@ -1,4 +1,5 @@
 import { JKRouter } from './router.js';
+import { useAuth, logout } from './auth.js';
 
 export function BrandMark() {
   return (
@@ -10,6 +11,7 @@ export function BrandMark() {
 }
 
 export function NavBar({ current }) {
+  const user = useAuth();
   const links = [
     { id: 'home', label: '首頁' },
     { id: 'practice', label: '練習軟體' },
@@ -32,11 +34,22 @@ export function NavBar({ current }) {
           ))}
         </nav>
         <div className="nav-actions">
-          <button className="btn btn-text" onClick={() => JKRouter.go('login')}>登入</button>
-          <button className="btn btn-gold btn-sm" onClick={() => JKRouter.go('signup')}>
-            開始練習
-            <span className="btn-arrow"></span>
-          </button>
+          {user ? (
+            <>
+              <span className="mono" style={{ color: 'var(--muted)', fontSize: 12, letterSpacing: '0.08em' }}>
+                {user.name}
+              </span>
+              <button className="btn btn-ghost btn-sm" onClick={logout}>登出</button>
+            </>
+          ) : (
+            <>
+              <button className="btn btn-text" onClick={() => JKRouter.go('login')}>登入</button>
+              <button className="btn btn-gold btn-sm" onClick={() => JKRouter.go('signup')}>
+                開始練習
+                <span className="btn-arrow"></span>
+              </button>
+            </>
+          )}
         </div>
       </div>
     </header>

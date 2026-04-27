@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { PRACTICE_MODULES } from "./data.js";
+import { useMediaQuery, MOBILE_QUERY } from "./useMediaQuery.js";
 
 export function PracticePage() {
   const [filter, setFilter] = useState("all");
+  const isMobile = useMediaQuery(MOBILE_QUERY);
   const filtered = PRACTICE_MODULES.filter((m) => {
     if (filter === "all") return true;
     return m.tier.toLowerCase() === filter;
@@ -23,10 +25,10 @@ export function PracticePage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "1.4fr 1fr",
-              gap: 80,
+              gridTemplateColumns: isMobile ? "1fr" : "1.4fr 1fr",
+              gap: isMobile ? 24 : 80,
               alignItems: "end",
-              marginBottom: 60,
+              marginBottom: isMobile ? 32 : 60,
             }}
           >
             <h1 className="display-lg" style={{ margin: 0 }}>
@@ -52,9 +54,11 @@ export function PracticePage() {
               borderBottom: "1px solid var(--line-muted)",
               padding: "20px 0",
               justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: 12,
             }}
           >
-            <div className="row" style={{ gap: 28 }}>
+            <div className="row" style={{ gap: isMobile ? 14 : 28, flexWrap: "wrap" }}>
               <span className="mono" style={{ color: "var(--muted)" }}>
                 方案：
               </span>
@@ -93,8 +97,8 @@ export function PracticePage() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(2, 1fr)",
-              gap: 24,
+              gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)",
+              gap: isMobile ? 16 : 24,
             }}
           >
             {filtered.map((m, i) => (

@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { JKRouter } from './router.js';
 import { TIERS } from './data.js';
+import { useMediaQuery, MOBILE_QUERY } from './useMediaQuery.js';
 
 export function PricingPage() {
   const [period, setPeriod] = useState('monthly');
+  const isMobile = useMediaQuery(MOBILE_QUERY);
 
   return (
     <main className="page">
@@ -43,20 +45,22 @@ export function PricingPage() {
         </div>
       </section>
 
-      <section style={{ padding: '40px 0 80px' }}>
+      <section style={{ padding: isMobile ? '24px 0 48px' : '40px 0 80px' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24, alignItems: 'stretch' }}>
-            {TIERS.map(t => <TierCard key={t.id} t={t} period={period} />)}
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: isMobile ? 20 : 24, alignItems: 'stretch' }}>
+            {TIERS.map(t => <TierCard key={t.id} t={t} period={period} isMobile={isMobile} />)}
           </div>
         </div>
       </section>
 
-      <section style={{ padding: '60px 0 120px', borderTop: '1px solid var(--line-muted)' }}>
+      <section style={{ padding: isMobile ? '32px 0 64px' : '60px 0 120px', borderTop: '1px solid var(--line-muted)' }}>
         <div className="container">
-          <h2 className="display-lg" style={{ textAlign: 'center', margin: '40px 0 60px' }}>
+          <h2 className="display-lg" style={{ textAlign: 'center', margin: isMobile ? '20px 0 28px' : '40px 0 60px' }}>
             完整<span className="display-italic" style={{ color: 'var(--gold)' }}>對照</span>
           </h2>
-          <ComparisonTable />
+          <div className={isMobile ? 'scroll-x' : ''}>
+            <ComparisonTable />
+          </div>
         </div>
       </section>
 
@@ -72,13 +76,13 @@ export function PricingPage() {
   );
 }
 
-function TierCard({ t, period }) {
+function TierCard({ t, period, isMobile }) {
   const yearly = period === 'yearly';
   const displayPrice = t.price === 0 ? 0 : yearly ? Math.round(t.price * 0.8) : t.price;
   return (
     <div style={{
       position: 'relative',
-      padding: 40,
+      padding: isMobile ? 28 : 40,
       background: t.accent ? 'linear-gradient(180deg, rgba(201,162,76,0.08), rgba(201,162,76,0.02))' : 'var(--bg-card)',
       border: '1px solid ' + (t.accent ? 'var(--gold)' : 'var(--line-muted)'),
       borderRadius: 'var(--r-lg)',

@@ -1,18 +1,36 @@
 import { useState } from 'react';
 import { JKRouter } from './router.js';
 import { PlayingCard, Chip } from './components.jsx';
+import { login, consumeReturnTo } from './auth.js';
+import { useMediaQuery, MOBILE_QUERY } from './useMediaQuery.js';
 
 export function AuthPage({ mode = 'login' }) {
   const isLogin = mode === 'login';
+  const isMobile = useMediaQuery(MOBILE_QUERY);
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
   const [name, setName] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
+  function handleSubmit(e) {
+    e.preventDefault();
+    login({ name: name || email.split('@')[0] || '玩家', email });
+    setSubmitted(true);
+  }
+
+  function continueToApp() {
+    const returnTo = consumeReturnTo();
+    if (returnTo) {
+      location.hash = returnTo;
+    } else {
+      JKRouter.go('practice');
+    }
+  }
+
   return (
     <main className="page" style={{ minHeight: 'calc(100vh - 72px)' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: 'calc(100vh - 72px)' }}>
-        <div style={{
+      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', minHeight: 'calc(100vh - 72px)' }}>
+        {!isMobile && <div style={{
           background: 'linear-gradient(180deg, var(--bg-felt) 0%, var(--bg-felt-soft) 100%)',
           borderRight: '1px solid var(--line)',
           position: 'relative',
@@ -54,9 +72,9 @@ export function AuthPage({ mode = 'login' }) {
                 : '建立帳號即贈 7 日 Pro 試用 — 解鎖 Hi-Lo 算牌訓練與真實計數模組。無須信用卡。'}
             </p>
           </div>
-        </div>
+        </div>}
 
-        <div style={{ padding: '80px 80px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div style={{ padding: isMobile ? '40px 24px' : '80px 80px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <div style={{ maxWidth: 440, width: '100%', margin: '0 auto' }}>
             {!submitted ? (
               <>
@@ -81,7 +99,7 @@ export function AuthPage({ mode = 'login' }) {
                   <div style={{ flex: 1, height: 1, background: 'var(--line-muted)' }} />
                 </div>
 
-                <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+                <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                   {!isLogin && (
                     <Field label="顯示名稱" value={name} onChange={setName} placeholder="林 K." />
                   )}
@@ -123,7 +141,7 @@ export function AuthPage({ mode = 'login' }) {
                 <p className="body-lg" style={{ marginTop: 16, marginBottom: 32 }}>
                   {isLogin ? '繼續你的訓練。' : '7 日 Pro 試用已啟動。先從基本策略開始？'}
                 </p>
-                <button className="btn btn-gold btn-lg" onClick={() => JKRouter.go('practice')}>
+                <button className="btn btn-gold btn-lg" onClick={continueToApp}>
                   進入練習軟體
                   <span className="btn-arrow"></span>
                 </button>

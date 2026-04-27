@@ -2,32 +2,36 @@ import { useState, useEffect } from 'react';
 import { JKRouter } from './router.js';
 import { PRACTICE_MODULES } from './data.js';
 import { PlayingCard, Chip } from './components.jsx';
+import { useMediaQuery, MOBILE_QUERY } from './useMediaQuery.js';
 
 export function HomePage() {
   const [mounted, setMounted] = useState(false);
+  const isMobile = useMediaQuery(MOBILE_QUERY);
   useEffect(() => { setMounted(true); }, []);
 
   return (
     <main className="page">
       {/* === HERO === */}
-      <section style={{ position: 'relative', minHeight: 'calc(100vh - 72px)', overflow: 'hidden' }}>
-        <div style={{
-          position: 'absolute',
-          right: '-40px',
-          top: '50%',
-          transform: 'translateY(-50%)',
-          display: 'flex',
-          gap: '-60px',
-          pointerEvents: 'none',
-          opacity: mounted ? 1 : 0,
-          transition: 'opacity 1.2s ease'
-        }}>
-          <div style={{ marginRight: -90 }}><PlayingCard rank="A" suit="♠" size="xl" tilt={-8} dim /></div>
-          <div style={{ marginRight: -90, zIndex: 2 }}><PlayingCard rank="K" suit="♥" size="xl" tilt={4} /></div>
-          <div><PlayingCard rank="J" suit="♦" size="xl" tilt={14} dim /></div>
-        </div>
+      <section style={{ position: 'relative', minHeight: isMobile ? 'auto' : 'calc(100vh - 72px)', overflow: 'hidden' }}>
+        {!isMobile && (
+          <div style={{
+            position: 'absolute',
+            right: '-40px',
+            top: '50%',
+            transform: 'translateY(-50%)',
+            display: 'flex',
+            gap: '-60px',
+            pointerEvents: 'none',
+            opacity: mounted ? 1 : 0,
+            transition: 'opacity 1.2s ease'
+          }}>
+            <div style={{ marginRight: -90 }}><PlayingCard rank="A" suit="♠" size="xl" tilt={-8} dim /></div>
+            <div style={{ marginRight: -90, zIndex: 2 }}><PlayingCard rank="K" suit="♥" size="xl" tilt={4} /></div>
+            <div><PlayingCard rank="J" suit="♦" size="xl" tilt={14} dim /></div>
+          </div>
+        )}
 
-        <div className="container" style={{ paddingTop: 120, paddingBottom: 80, position: 'relative', zIndex: 3 }}>
+        <div className="container" style={{ paddingTop: isMobile ? 56 : 120, paddingBottom: isMobile ? 48 : 80, position: 'relative', zIndex: 3 }}>
           <div style={{ maxWidth: 720 }}>
             <div className="row" style={{ marginBottom: 32 }}>
               <span className="chip"><span className="diamond"></span> EST. 2026 · 台北</span>
@@ -56,36 +60,41 @@ export function HomePage() {
             </div>
 
             <div style={{
-              marginTop: 96,
+              marginTop: isMobile ? 56 : 96,
               display: 'grid',
-              gridTemplateColumns: 'repeat(4, 1fr)',
+              gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)',
+              gap: isMobile ? '20px 0' : 0,
               borderTop: '1px solid var(--line-muted)',
               borderBottom: '1px solid var(--line-muted)',
-              padding: '28px 0'
+              padding: isMobile ? '20px 0' : '28px 0'
             }}>
               {[
                 { v: '5', l: '套訓練模組' },
                 { v: '324K+', l: '累計練習場次' },
                 { v: '99.6%', l: '基本策略平均準確率' },
                 { v: '+1.2%', l: 'Master 用戶實戰 EV' }
-              ].map((s, i) => (
-                <div key={i} style={{ borderRight: i < 3 ? '1px solid var(--line-muted)' : 'none', paddingLeft: i ? 24 : 0 }}>
-                  <div className="display-md" style={{ color: 'var(--gold)' }}>{s.v}</div>
-                  <div className="mono" style={{ color: 'var(--muted)', marginTop: 6, textTransform: 'uppercase' }}>{s.l}</div>
-                </div>
-              ))}
+              ].map((s, i) => {
+                const showRight = isMobile ? (i % 2 === 0) : (i < 3);
+                const indent = isMobile ? (i % 2 === 1 ? 16 : 0) : (i ? 24 : 0);
+                return (
+                  <div key={i} style={{ borderRight: showRight ? '1px solid var(--line-muted)' : 'none', paddingLeft: indent }}>
+                    <div className="display-md" style={{ color: 'var(--gold)' }}>{s.v}</div>
+                    <div className="mono" style={{ color: 'var(--muted)', marginTop: 6, textTransform: 'uppercase', fontSize: isMobile ? 10 : 11 }}>{s.l}</div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
       {/* === PHILOSOPHY === */}
-      <section style={{ padding: '120px 0' }}>
+      <section style={{ padding: isMobile ? '64px 0' : '120px 0' }}>
         <div className="container">
-          <div className="gold-rule" style={{ marginBottom: 48 }}>
+          <div className="gold-rule" style={{ marginBottom: isMobile ? 28 : 48 }}>
             <span className="mono" style={{ letterSpacing: '0.2em', textTransform: 'uppercase' }}>I. 我們的方法</span>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: 80, alignItems: 'start' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1.4fr', gap: isMobile ? 32 : 80, alignItems: 'start' }}>
             <div>
               <h2 className="display-lg" style={{ margin: 0 }}>
                 Blackjack 不是<br/>
@@ -121,9 +130,9 @@ export function HomePage() {
       </section>
 
       {/* === MODULES PREVIEW === */}
-      <section style={{ padding: '60px 0 120px' }}>
+      <section style={{ padding: isMobile ? '32px 0 64px' : '60px 0 120px' }}>
         <div className="container">
-          <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 48 }}>
+          <div className="row" style={{ justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: isMobile ? 28 : 48, flexWrap: 'wrap', gap: 16 }}>
             <div>
               <div className="gold-rule" style={{ marginBottom: 24 }}>
                 <span className="mono" style={{ letterSpacing: '0.2em', textTransform: 'uppercase' }}>II. 五套訓練</span>
@@ -146,10 +155,10 @@ export function HomePage() {
                 onClick={() => { location.hash = '#/practice/' + m.id; }}
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: '80px 1.2fr 2fr 1fr 60px',
-                  gap: 32,
+                  gridTemplateColumns: isMobile ? '40px 1fr auto' : '80px 1.2fr 2fr 1fr 60px',
+                  gap: isMobile ? 16 : 32,
                   alignItems: 'center',
-                  padding: '36px 40px',
+                  padding: isMobile ? '20px 20px' : '36px 40px',
                   borderBottom: i < PRACTICE_MODULES.length - 1 ? '1px solid var(--line-muted)' : 'none',
                   cursor: 'pointer',
                   transition: 'all 0.3s',
@@ -158,18 +167,22 @@ export function HomePage() {
                 onMouseEnter={e => { e.currentTarget.style.background = 'var(--bg-card)'; }}
                 onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; }}
               >
-                <div className="display-md" style={{ color: 'var(--gold)', fontStyle: 'italic', fontSize: 38 }}>{m.number}</div>
+                <div className="display-md" style={{ color: 'var(--gold)', fontStyle: 'italic', fontSize: isMobile ? 26 : 38 }}>{m.number}</div>
                 <div>
-                  <div className="display-md" style={{ fontSize: 28 }}>{m.title}</div>
-                  <div className="mono" style={{ color: 'var(--muted)', marginTop: 4 }}>{m.titleEn}</div>
+                  <div className="display-md" style={{ fontSize: isMobile ? 20 : 28 }}>{m.title}</div>
+                  <div className="mono" style={{ color: 'var(--muted)', marginTop: 4, fontSize: isMobile ? 10 : 12 }}>{m.titleEn}</div>
                 </div>
-                <div className="body-sm" style={{ color: 'var(--ivory-soft)', maxWidth: 420 }}>{m.tagline}</div>
-                <div>
-                  <span className="chip" style={{ borderColor: m.tier === 'Free' ? 'var(--line)' : 'var(--line-strong)' }}>
-                    {m.tier === 'Free' ? '免費' : m.tier}
-                  </span>
-                </div>
-                <div style={{ color: 'var(--gold)', fontFamily: 'var(--display)', fontSize: 28, fontStyle: 'italic' }}>→</div>
+                {!isMobile && (
+                  <>
+                    <div className="body-sm" style={{ color: 'var(--ivory-soft)', maxWidth: 420 }}>{m.tagline}</div>
+                    <div>
+                      <span className="chip" style={{ borderColor: m.tier === 'Free' ? 'var(--line)' : 'var(--line-strong)' }}>
+                        {m.tier === 'Free' ? '免費' : m.tier}
+                      </span>
+                    </div>
+                  </>
+                )}
+                <div style={{ color: 'var(--gold)', fontFamily: 'var(--display)', fontSize: isMobile ? 22 : 28, fontStyle: 'italic' }}>→</div>
               </div>
             ))}
           </div>
@@ -177,20 +190,24 @@ export function HomePage() {
       </section>
 
       {/* === CTA === */}
-      <section style={{ padding: '120px 0' }}>
+      <section style={{ padding: isMobile ? '64px 0' : '120px 0' }}>
         <div className="container">
           <div className="surface-felt" style={{
-            padding: '80px 60px',
+            padding: isMobile ? '48px 24px' : '80px 60px',
             borderRadius: 'var(--r-xl)',
             position: 'relative',
             overflow: 'hidden'
           }}>
-            <div style={{ position: 'absolute', right: 60, top: '50%', transform: 'translateY(-50%) rotate(8deg)', opacity: 0.9 }}>
-              <Chip value="500" color="#1B3F66" size={120} />
-            </div>
-            <div style={{ position: 'absolute', right: 180, top: '50%', transform: 'translateY(-30%) rotate(-12deg)', opacity: 0.85 }}>
-              <Chip value="100" color="#1F5C3E" size={100} />
-            </div>
+            {!isMobile && (
+              <>
+                <div style={{ position: 'absolute', right: 60, top: '50%', transform: 'translateY(-50%) rotate(8deg)', opacity: 0.9 }}>
+                  <Chip value="500" color="#1B3F66" size={120} />
+                </div>
+                <div style={{ position: 'absolute', right: 180, top: '50%', transform: 'translateY(-30%) rotate(-12deg)', opacity: 0.85 }}>
+                  <Chip value="100" color="#1F5C3E" size={100} />
+                </div>
+              </>
+            )}
             <div style={{ position: 'relative', zIndex: 2, maxWidth: 600 }}>
               <h2 className="display-lg" style={{ margin: 0 }}>
                 第一手，<br/>
@@ -199,7 +216,7 @@ export function HomePage() {
               <p className="body-lg" style={{ marginTop: 24 }}>
                 註冊就送 7 天 Pro 試用。基本策略訓練永久免費，沒有信用卡綁定。
               </p>
-              <div className="row" style={{ marginTop: 36 }}>
+              <div className="row" style={{ marginTop: 36, flexWrap: 'wrap', gap: 12 }}>
                 <button className="btn btn-gold btn-lg" onClick={() => JKRouter.go('signup')}>
                   立刻開始
                   <span className="btn-arrow"></span>
