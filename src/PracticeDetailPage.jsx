@@ -106,12 +106,6 @@ export function PracticeDetailPage({ moduleId }) {
             <div className="surface" style={{ padding: 32 }}>
               <div className="mono" style={{ color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.2em', marginBottom: 16 }}>本模組規格</div>
               <div style={{ display: 'grid', gap: 14 }}>
-                {m.metrics.map((mt, i) => (
-                  <div key={i} className="row" style={{ justifyContent: 'space-between', borderBottom: i < m.metrics.length - 1 ? '1px solid var(--line-muted)' : 'none', paddingBottom: 14 }}>
-                    <span className="body-sm">{mt.label}</span>
-                    <span style={{ fontFamily: 'var(--display)', fontSize: 17, color: 'var(--ivory)' }}>{mt.value}</span>
-                  </div>
-                ))}
               </div>
             </div>
 
